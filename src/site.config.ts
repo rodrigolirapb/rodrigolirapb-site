@@ -35,6 +35,18 @@ export const site = {
   // Capped at 15: when adding a new book past that, drop the last (oldest) entry.
   recentlyRead: [
     {
+      title: 'The Mathematics of the Gods and the Algorithms of Men: A Cultural History',
+      author: 'Paolo Zellini',
+      link: 'https://www.goodreads.com/book/show/41826078-the-mathematics-of-the-gods-and-the-algorithms-of-men',
+      cover: 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1544187124i/41826078.jpg',
+    },
+    {
+      title: 'Catching the Big Fish: Meditation, Consciousness, and Creativity',
+      author: 'David Lynch',
+      link: 'https://www.goodreads.com/book/show/58169.Catching_the_Big_Fish',
+      cover: 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1442184320i/58169.jpg',
+    },
+    {
       title: 'The Land and Its People',
       author: 'David Sedaris',
       link: 'https://www.goodreads.com/book/show/244934769-the-land-and-its-people',
@@ -111,18 +123,6 @@ export const site = {
       author: 'Natércia Pontes',
       link: 'https://www.goodreads.com/book/show/247110679-vida-do-ura',
       cover: 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1769402910i/247110679.jpg',
-    },
-    {
-      title: 'Annie Bot',
-      author: 'Sierra Greer',
-      link: 'https://www.goodreads.com/book/show/156023123-annie-bot',
-      cover: 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1690812484i/156023123.jpg',
-    },
-    {
-      title: 'Strangers: A Memoir of Marriage',
-      author: 'Belle Burden',
-      link: 'https://www.goodreads.com/book/show/231108670-strangers',
-      cover: 'https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1749266330i/231108670.jpg',
     },
   ] as { title: string; author: string; link: string; cover?: string }[],
 
