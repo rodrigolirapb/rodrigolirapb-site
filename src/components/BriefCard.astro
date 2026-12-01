@@ -39,12 +39,13 @@ const links = story.linksKey ? site.storyLinks[story.linksKey] : undefined;
           </div>
         )}
       </div>
-    ) : <a class="more" href={`/work/#${story.slug}`}>Read the brief</a>}
+    ) : <a class="more stretch" href={`/work/${story.slug}/`}>Read the brief</a>}
   </div>
 </article>
 
 <style>
   .brief-card {
+    position: relative;
     background: var(--sheet);
     border-radius: 10px;
     box-shadow: 0 1px 0 var(--rule), 0 16px 32px -24px rgba(16, 33, 28, 0.3);
@@ -52,6 +53,7 @@ const links = story.linksKey ? site.storyLinks[story.linksKey] : undefined;
     display: grid;
     align-content: start;
   }
+  .more.stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
   .card-image { aspect-ratio: 16 / 9; border-radius: 0; }
   .card-body { padding: clamp(1.25rem, 3vw, 2rem); }
   .industry { color: var(--muted); font-size: var(--step--1); font-weight: 600; margin-bottom: 0.4rem; }

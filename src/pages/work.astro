@@ -16,8 +16,8 @@ import { stories, industries } from '../lib/stories';
         {industries.map((i) => <button type="button" aria-pressed="false" data-filter={i}>{i}</button>)}
       </div>
     )}
-    <div class="list">
-      {stories.map((s) => <BriefCard story={s} full />)}
+    <div class="grid">
+      {stories.map((s) => <BriefCard story={s} />)}
     </div>
   </section>
 </Base>
@@ -43,12 +43,8 @@ import { stories, industries } from '../lib/stories';
     border: 1.5px solid var(--rule); background: transparent; color: var(--ink);
   }
   .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .list { display: grid; gap: 2rem; max-width: 860px; padding-bottom: 4rem; }
-  .list :global(.brief-card) { grid-template-columns: minmax(0, 1fr); }
-  .list :global(.brief-card[hidden]) { display: none; }
-  @media (min-width: 900px) {
-    .list { max-width: none; }
-    .list :global(.brief-card:not(.no-media)) { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); }
-    .list :global(.card-image) { aspect-ratio: auto; height: 100%; }
-  }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, 1fr); padding-bottom: 4rem; }
+  .grid :global(.brief-card[hidden]) { display: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; max-width: 420px; } }
 </style>

@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import BriefCard from '../../components/BriefCard.astro';
+import { stories } from '../../lib/stories';
+
+export function getStaticPaths() {
+  return stories.map((story, i) => ({
+    params: { slug: story.slug },
+    props: { story, prev: stories[i - 1], next: stories[i + 1] },
+  }));
+}
+
+const { story, prev, next } = Astro.props;
+---
+<Base title={story.title} description={story.result}>
+  <section class="section wrap story-detail">
+    <a class="back" href="/work/">&larr; All work</a>
+    <BriefCard story={story} full />
+    {(prev || next) && (
+      <nav class="story-nav" aria-label="More work">
+        {prev ? <a href={`/work/${prev.slug}/`}>&larr; {prev.title}</a> : <span />}
+        {next ? <a href={`/work/${next.slug}/`}>{next.title} &rarr;</a> : <span />}
+      </nav>
+    )}
+  </section>
+</Base>
+
+<style>
+  .story-detail { max-width: 900px; padding-bottom: 5rem; }
+  .back { display: inline-block; margin-bottom: 1.5rem; font-weight: 500; }
+  .story-nav {
+    display: flex; justify-content: space-between; align-items: start; gap: 1.5rem;
+    margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); flex-wrap: wrap;
+  }
+  .story-nav a { font-weight: 500; max-width: 32ch; }
+  @media (min-width: 900px) {
+    .story-detail :global(.brief-card:not(.no-media)) { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); }
+    .story-detail :global(.card-image) { aspect-ratio: auto; height: 100%; }
+  }
+</style>
